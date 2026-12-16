@@ -819,19 +819,27 @@ main {
   overflow: hidden;
   box-shadow: 0 -8px 24px rgb(0 0 0 / 0.14);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   transform: translateY(1rem);
   transition:
     transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 200ms ease,
+    visibility 0s linear 280ms,
     border-color var(--transition-fast);
 }
 
 .project-card:hover .project-cover,
 .project-card:focus-within .project-cover {
+  visibility: visible;
   opacity: 1;
   border-color: var(--color-accent);
   transform: translateY(calc(-100% + var(--radius-md)));
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    visibility 0s linear 0s,
+    border-color var(--transition-fast);
 }
 
 .project-cover img {

@@ -9,6 +9,7 @@ Usage:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -19,6 +20,15 @@ ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
 OUTPUT_FILE = ROOT / "index.html"
 SITEMAP_FILE = ROOT / "sitemap.xml"
+
+
+def _asset_url(rel_path: str) -> str:
+    """Append a short content-hash query string for cache busting."""
+    target = ROOT / rel_path
+    if not target.is_file():
+        return rel_path
+    digest = hashlib.sha256(target.read_bytes()).hexdigest()[:8]
+    return f"{rel_path}?v={digest}"
 
 
 def render_inline_md(text: str) -> str:
@@ -609,9 +619,9 @@ def build_html() -> str:
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/print.css" media="print">
+  <link rel="stylesheet" href="{_asset_url('styles/tokens.css')}">
+  <link rel="stylesheet" href="{_asset_url('styles/main.css')}">
+  <link rel="stylesheet" href="{_asset_url('styles/print.css')}" media="print">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
