@@ -3,8 +3,6 @@ tier: core
 context: Preprint · Zenodo & GitHub
 badge: Code
 preprint_url: https://zenodo.org/records/24979025
-video: assets/videos/video1_nominal_31step.mp4
-video_label: Nominal 31-step closed-loop rollout (20 Hz MPPI)
 stack: PyTorch, ALIF / SNN, MPPI, Symplectic Euler, 2026
 thesis: Decouples a frozen dual-timescale ALIF spiking state estimator (`20 Hz`) from a dissipative phase-space surrogate for batched CPU MPPI (`768` rollouts/step).
 - **Systems & Regularization:** Trained offline with contact-window rollouts, symplectic Jacobian alignment, and null-space gauge invariance over the frozen decoder's 26-D null space—sustaining `23.0 ms/step` (`1.74×` faster than Deep GRU) at `22.99 mW` active planning power.
