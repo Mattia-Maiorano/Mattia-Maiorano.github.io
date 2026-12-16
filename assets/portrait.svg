@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Portrait placeholder">
+  <rect width="400" height="500" fill="#eef2f7"/>
+  <circle cx="200" cy="180" r="68" fill="#c7d2e0"/>
+  <path d="M80 430c0-68 54-118 120-118s120 50 120 118" fill="#c7d2e0"/>
+  <text x="200" y="472" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#4a5568">
+    Replace with portrait.jpg
+  </text>
+</svg>
