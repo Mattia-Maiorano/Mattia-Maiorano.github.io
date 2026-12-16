@@ -1,55 +1,25 @@
 /* ==========================================================================
    Design Tokens — Academic Scholar Template
-   Supports automatic system light/dark mode + manual override via
-   <meta name="color-scheme"> and Forced Colors Mode.
+   Supports light mode and Forced Colors Mode.
    ========================================================================== */
 
 :root {
-  /* Color Scheme Cascade Mapping */
-  color-scheme: light dark;
-
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
-  }
-
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
-  }
+  color-scheme: light;
 
   /* Raw Palette Tokens */
   --bg-light: #faf9f6;
-  --bg-dark: #111215;
-
   --surface-light: #ffffff;
-  --surface-dark: #181a1f;
-
   --surface-subtle-light: #f2f0eb;
-  --surface-subtle-dark: #20232a;
-
   --ink-light: #18181b;
-  --ink-dark: #eceef2;
-
   --ink-muted-light: #52525b;
-  --ink-muted-dark: #a1a8b5;
-
   --border-light: #e2dfd7;
-  --border-dark: #2c303a;
-
   --accent-light: #0e7490;
-  --accent-dark: #38bdf8;
-
   --accent-hover-light: #155e75;
-  --accent-hover-dark: #7dd3fc;
-
   --accent-subtle-light: #ecfeff;
-  --accent-subtle-dark: #102a3c;
-
   --badge-award-bg-light: #fef3c7;
-  --badge-award-bg-dark: #3b2f13;
   --badge-award-ink-light: #78350f;
-  --badge-award-ink-dark: #fcd34d;
 
-  /* Fallback Assignments (Light default, Dark via media query) */
+  /* Semantic Color Assignments */
   --color-bg: var(--bg-light);
   --color-surface: var(--surface-light);
   --color-surface-subtle: var(--surface-subtle-light);
@@ -61,35 +31,6 @@
   --color-accent-subtle: var(--accent-subtle-light);
   --color-badge-award-bg: var(--badge-award-bg-light);
   --color-badge-award-ink: var(--badge-award-ink-light);
-
-  @media (prefers-color-scheme: dark) {
-    --color-bg: var(--bg-dark);
-    --color-surface: var(--surface-dark);
-    --color-surface-subtle: var(--surface-subtle-dark);
-    --color-ink: var(--ink-dark);
-    --color-ink-muted: var(--ink-muted-dark);
-    --color-border: var(--border-dark);
-    --color-accent: var(--accent-dark);
-    --color-accent-hover: var(--accent-hover-dark);
-    --color-accent-subtle: var(--accent-subtle-dark);
-    --color-badge-award-bg: var(--badge-award-bg-dark);
-    --color-badge-award-ink: var(--badge-award-ink-dark);
-  }
-
-  /* Modern light-dark() Tokens (follow <meta name="color-scheme"> override) */
-  @supports (color: light-dark(white, black)) {
-    --color-bg: light-dark(var(--bg-light), var(--bg-dark));
-    --color-surface: light-dark(var(--surface-light), var(--surface-dark));
-    --color-surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
-    --color-ink: light-dark(var(--ink-light), var(--ink-dark));
-    --color-ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
-    --color-border: light-dark(var(--border-light), var(--border-dark));
-    --color-accent: light-dark(var(--accent-light), var(--accent-dark));
-    --color-accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
-    --color-accent-subtle: light-dark(var(--accent-subtle-light), var(--accent-subtle-dark));
-    --color-badge-award-bg: light-dark(var(--badge-award-bg-light), var(--badge-award-bg-dark));
-    --color-badge-award-ink: light-dark(var(--badge-award-ink-light), var(--badge-award-ink-dark));
-  }
 
   accent-color: var(--color-accent);
   scrollbar-color: var(--color-ink-muted) var(--color-bg);

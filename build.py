@@ -583,16 +583,7 @@ def build_html() -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Color Scheme & FOUC Prevention (must remain before stylesheets) -->
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {{
-      const savedTheme = localStorage.getItem("color-scheme");
-      if (savedTheme === "light" || savedTheme === "dark") {{
-        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
-      }}
-    }} catch {{}}
-  </script>
+  <meta name="color-scheme" content="light">
 
   <!-- Primary Metadata -->
   <title>{html.escape(meta['site_title'])}</title>
@@ -644,27 +635,6 @@ def build_html() -> str:
             <li><a href="#research">Research</a></li>
           </ul>
         </nav>
-
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle color scheme"
-        >
-          <span class="state-light">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <span class="visually-hidden">Switch to light mode</span>
-          </span>
-          <span class="state-dark">
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-            <span class="visually-hidden">Switch to dark mode</span>
-          </span>
-        </button>
       </div>
     </div>
   </header>

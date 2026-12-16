@@ -1,71 +1,15 @@
 /**
  * Academic Scholar Template — Progressive Enhancement Scripts
  * Implements:
- *  1. Two-state color-scheme toggle (system default <-> override)
- *  2. Accessible publication category filtering
- *  3. Native <dialog> BibTeX modal with closedby="any" fallback & clipboard copy
- *  4. Print-to-CV trigger
+ *  1. Accessible publication category filtering
+ *  2. Native <dialog> BibTeX modal with closedby="any" fallback & clipboard copy
+ *  3. Print-to-CV trigger
  */
 
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "color-scheme";
-  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-  const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function getStoredTheme() {
-    try {
-      const value = localStorage.getItem(STORAGE_KEY);
-      return value === "light" || value === "dark" ? value : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function setStoredTheme(value) {
-    try {
-      if (value) {
-        localStorage.setItem(STORAGE_KEY, value);
-      } else {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
-  }
-
-  function applyThemeMeta(value) {
-    if (!colorSchemeMeta) return;
-    colorSchemeMeta.content = value === "light" || value === "dark" ? value : "light dark";
-  }
-
-  function getSystemScheme() {
-    return darkMediaQuery.matches ? "dark" : "light";
-  }
-
-  function getRenderedScheme() {
-    return getStoredTheme() ?? getSystemScheme();
-  }
-
-  // 1. Two-state Color Scheme Toggle
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener("click", () => {
-      const target = getRenderedScheme() === "dark" ? "light" : "dark";
-      const nextStored = target === getSystemScheme() ? null : target;
-      setStoredTheme(nextStored);
-      applyThemeMeta(nextStored);
-    });
-
-    window.addEventListener("storage", (event) => {
-      if (event.key === STORAGE_KEY) {
-        applyThemeMeta(getStoredTheme());
-      }
-    });
-  }
-
-  // 2. Publication Filtering
+  // 1. Publication Filtering
   const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
   const pubCards = document.querySelectorAll("#pub-list .pub-card");
   const pubCount = document.getElementById("pub-count");

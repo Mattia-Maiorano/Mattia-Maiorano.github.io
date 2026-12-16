@@ -9,7 +9,7 @@ A clean, zero-dependency, accessible personal homepage and reusable template bui
 
 - **Zero-Build Static Architecture**: Pure semantic HTML5, modern CSS, and progressive-enhancement JavaScript. Deploys directly to GitHub Pages (`.nojekyll` included) with no Ruby, Node, or bundler setup required.
 - **Editorial Academic Typography**: Pairs serif headings (`Newsreader` / `Charter` / `Georgia`), sans-serif body (`Inter` / system UI), and monospace metadata (`JetBrains Mono`) with fluid `clamp()` scaling and comfortable `65ch` prose line lengths.
-- **Automatic & Manual Dark Mode**: Respects `prefers-color-scheme` by default, prevents flash of unstyled content (FOUC), and provides a two-state header toggle backed by `<meta name="color-scheme">` and `light-dark()` tokens, plus Windows Forced Colors Mode support.
+- **Forced Colors Mode**: Supports Windows Forced Colors Mode.
 - **Scannable Publications with BibTeX & Abstracts**:
   - Category filtering (`All`, `Selected`, `Journal`, `Conference`, `Preprint`) with live-region count updates.
   - Native `<details>`/`<summary>` abstract disclosures (works even without JavaScript).
