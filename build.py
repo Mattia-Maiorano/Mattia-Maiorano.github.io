@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT_DIR = ROOT / "content"
 OUTPUT_FILE = ROOT / "index.html"
+SITEMAP_FILE = ROOT / "sitemap.xml"
 
 
 def render_inline_md(text: str) -> str:
@@ -781,10 +782,59 @@ def build_html() -> str:
 """
 
 
+def build_sitemap(
+    meta: dict[str, str],
+    pubs: list[dict[str, object]],
+    last_updated: str,
+) -> str:
+    """Render sitemap.xml for the homepage and any existing local PDFs."""
+    base_url = meta.get("url", "https://mattia-maiorano.github.io/").rstrip("/") + "/"
+    entries: list[tuple[str, str, str]] = [(base_url, last_updated, "1.0")]
+    seen = {base_url}
+
+    for pub in pubs:
+        pdf_rel = str(pub.get("pdf", "")).strip().lstrip("/")
+        if not pdf_rel or not (ROOT / pdf_rel).is_file():
+            continue
+        loc = f"{base_url}{pdf_rel}"
+        if loc in seen:
+            continue
+        seen.add(loc)
+        pub_date = str(pub.get("date", "")).strip() or last_updated
+        entries.append((loc, pub_date, "0.8"))
+
+    cv_rel = meta.get("cv", "").strip().lstrip("/")
+    if cv_rel and (ROOT / cv_rel).is_file():
+        loc = f"{base_url}{cv_rel}"
+        if loc not in seen:
+            seen.add(loc)
+            entries.append((loc, last_updated, "0.7"))
+
+    url_blocks = [
+        "  <url>\n"
+        f"    <loc>{html.escape(loc)}</loc>\n"
+        f"    <lastmod>{html.escape(lastmod)}</lastmod>\n"
+        f"    <priority>{priority}</priority>\n"
+        "  </url>"
+        for loc, lastmod, priority in entries
+    ]
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(url_blocks)
+        + "\n</urlset>\n"
+    )
+
+
 def main() -> None:
+    meta, _ = parse_about(CONTENT_DIR / "about.md")
+    pubs = parse_publications(CONTENT_DIR / "publications.md")
+    last_updated = meta.get("last_updated") or datetime.now().strftime("%Y-%m-%d")
+
     rendered = build_html()
     OUTPUT_FILE.write_text(rendered, encoding="utf-8")
-    print(f"Generated {OUTPUT_FILE.name} from {CONTENT_DIR.name}/")
+    SITEMAP_FILE.write_text(build_sitemap(meta, pubs, last_updated), encoding="utf-8")
+    print(f"Generated {OUTPUT_FILE.name} and {SITEMAP_FILE.name} from {CONTENT_DIR.name}/")
 
 
 if __name__ == "__main__":
