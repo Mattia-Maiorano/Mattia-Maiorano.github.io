@@ -104,12 +104,21 @@ def parse_publications(path: Path) -> list[dict[str, object]]:
 
         abstract = ""
         bibtex = ""
+        videos: list[tuple[str, str, str]] = []
         for sec in sections[1:]:
             sec_title, *sec_lines = sec.splitlines()
             sec_body = "\n".join(sec_lines).strip()
             heading = sec_title.strip().lower()
             if heading == "abstract":
                 abstract = " ".join(line.strip() for line in sec_lines if line.strip())
+            elif heading == "videos":
+                for line in sec_lines:
+                    stripped = line.strip().lstrip("-*").strip()
+                    if not stripped or "|" not in stripped:
+                        continue
+                    parts = [p.strip() for p in stripped.split("|", 2)]
+                    if len(parts) == 3:
+                        videos.append((parts[0], parts[1], parts[2]))
             elif heading == "bibtex":
                 code_match = re.search(r"```(?:bibtex)?\s*\n(.*?)\n```", sec_body, re.DOTALL)
                 bibtex = code_match.group(1).strip() if code_match else sec_body
@@ -121,15 +130,21 @@ def parse_publications(path: Path) -> list[dict[str, object]]:
         pubs.append({
             "title": meta.get("title", ""),
             "url": meta.get("url", ""),
+            "doi": meta.get("doi", ""),
+            "pdf": meta.get("pdf", ""),
             "year": meta.get("year", ""),
             "date": meta.get("date", meta.get("year", "")),
             "type": meta.get("type", "preprint").lower(),
             "badge": meta.get("badge", meta.get("type", "Preprint").title()),
             "selected": meta.get("selected", "false").lower() == "true",
             "authors": meta.get("authors", ""),
+            "citation_authors": [
+                a.strip() for a in meta.get("citation_authors", "").split(";") if a.strip()
+            ],
             "venue": meta.get("venue", ""),
             "links": links,
             "abstract": abstract,
+            "videos": videos,
             "bibtex": bibtex,
         })
     return pubs
@@ -244,6 +259,38 @@ def build_identity_links(meta: dict[str, str]) -> str:
     return "\n".join(items)
 
 
+def build_citation_meta(pubs: list[dict[str, object]], base_url: str) -> str:
+    """Render Highwire Press / Google Scholar meta tags for the featured publication."""
+    target = next((p for p in pubs if p.get("pdf") or p.get("doi")), None)
+    if not target:
+        return ""
+
+    tags: list[str] = []
+    title = str(target.get("title", "")).strip()
+    if title:
+        tags.append(f'  <meta name="citation_title" content="{html.escape(title, quote=True)}">')
+
+    for author in target.get("citation_authors", []):  # type: ignore[attr-defined]
+        tags.append(f'  <meta name="citation_author" content="{html.escape(str(author), quote=True)}">')
+
+    pub_date = str(target.get("date", "")).strip().replace("-", "/")
+    if pub_date:
+        tags.append(f'  <meta name="citation_publication_date" content="{html.escape(pub_date, quote=True)}">')
+
+    pdf_rel = str(target.get("pdf", "")).strip().lstrip("/")
+    if pdf_rel:
+        pdf_url = f"{base_url.rstrip('/')}/{pdf_rel}"
+        tags.append(f'  <meta name="citation_pdf_url" content="{html.escape(pdf_url, quote=True)}">')
+
+    doi = str(target.get("doi", "")).strip()
+    if doi:
+        tags.append(f'  <meta name="citation_doi" content="{html.escape(doi, quote=True)}">')
+
+    if not tags:
+        return ""
+    return "  <!-- Google Scholar / Citation Metadata -->\n" + "\n".join(tags) + "\n\n"
+
+
 def build_html() -> str:
     meta, bio_paragraphs = parse_about(CONTENT_DIR / "about.md")
     news_items = parse_news(CONTENT_DIR / "news.md")
@@ -318,6 +365,26 @@ def build_html() -> str:
             </p>
           </details>"""
 
+        videos_block = ""
+        pub_videos: list[tuple[str, str, str]] = pub["videos"]  # type: ignore[assignment]
+        if pub_videos:
+            video_cards = "\n".join(
+                f"""              <figure class="pub-video-card">
+                <video controls preload="metadata" playsinline src="{html.escape(src, quote=True)}"></video>
+                <figcaption>
+                  <strong>{html.escape(label)}</strong>
+                  <span>{html.escape(caption)}</span>
+                </figcaption>
+              </figure>"""
+                for label, src, caption in pub_videos
+            )
+            videos_block = f"""          <details class="pub-videos">
+            <summary>Demo Videos ({len(pub_videos)})</summary>
+            <div class="pub-video-grid">
+{video_cards}
+            </div>
+          </details>"""
+
         title_inner = html.escape(str(pub["title"]))
         if pub["url"]:
             title_html = f'<a href="{html.escape(str(pub["url"]), quote=True)}" rel="noopener noreferrer">\n              {title_inner}\n            </a>'
@@ -348,6 +415,7 @@ def build_html() -> str:
           </div>
 
 {abstract_block}
+{videos_block}
         </li>"""
         )
 
@@ -391,10 +459,11 @@ def build_html() -> str:
   <title>{html.escape(meta['site_title'])}</title>
   <meta name="description" content="{html.escape(meta['meta_description'], quote=True)}">
   <meta name="author" content="{html.escape(meta['name'], quote=True)}">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="{html.escape(base_url, quote=True)}">
   <meta name="google-site-verification" content="l6ix18vDv1JW7SPToI1IV8_-YJTv0iimnTuBcKVf6xE" />
 
-  <!-- Open Graph / Social Sharing -->
+{build_citation_meta(pubs, base_url)}  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{html.escape(meta['site_title'], quote=True)}">
   <meta property="og:description" content="{html.escape(meta['og_description'], quote=True)}">

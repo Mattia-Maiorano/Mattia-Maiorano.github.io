@@ -1,4 +1,7 @@
-# Academic Scholar Page & Template
+# Academic Scholar Page — Mattia Maiorano
+
+- **Live Website (GitHub Pages)**: [https://mattia-maiorano.github.io/](https://mattia-maiorano.github.io/)
+- **Featured Preprint (Zenodo DOI)**: [https://doi.org/10.5281/zenodo.24979025](https://doi.org/10.5281/zenodo.24979025)
 
 A clean, zero-dependency, accessible personal homepage and reusable template built to the highest standards for academic researchers and scholars.
 

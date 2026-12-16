@@ -19,8 +19,16 @@
   <title>Mattia Maiorano — Research &amp; Engineering</title>
   <meta name="description" content="Mattia Maiorano — MSc Computer Science student working on world models, event-based perception, and model-based control for robotics.">
   <meta name="author" content="Mattia Maiorano">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mattia-maiorano.github.io/">
   <meta name="google-site-verification" content="l6ix18vDv1JW7SPToI1IV8_-YJTv0iimnTuBcKVf6xE" />
+
+  <!-- Google Scholar / Citation Metadata -->
+  <meta name="citation_title" content="SpikeWM: Decoupling Event-Based Perception from Phase-Space MPC">
+  <meta name="citation_author" content="Maiorano, Mattia">
+  <meta name="citation_publication_date" content="2026/12/08">
+  <meta name="citation_pdf_url" content="https://mattia-maiorano.github.io/SpikeWM.pdf">
+  <meta name="citation_doi" content="10.5281/zenodo.24979025">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="profile">
@@ -269,6 +277,8 @@
           </p>
 
           <div class="pub-actions">
+            <a class="pub-action-link" href="SpikeWM.pdf" rel="noopener noreferrer">PDF</a>
+            <a class="pub-action-link" href="https://doi.org/10.5281/zenodo.24979025" rel="noopener noreferrer">DOI (Zenodo)</a>
             <a class="pub-action-link" href="https://zenodo.org/records/24979025" rel="noopener noreferrer">Preprint &amp; Demo Videos (Zenodo)</a>
             <a class="pub-action-link" href="https://github.com/Mattia-Maiorano/SpikeWM" rel="noopener noreferrer">Code (GitHub)</a>
             <a class="pub-action-link" href="https://zenodo.org/records/24973065" rel="noopener noreferrer">Code Archive (Zenodo)</a>
@@ -297,6 +307,46 @@
             <p>
               Pairing event-based spiking neural networks with online model predictive control for visual manipulation poses two competing constraints: unrolling spiking recurrence inside parallel planning rollouts exceeds real-time CPU budgets, whereas dense recurrent world models propagate event noise and drift under abrupt loads. We propose SpikeWM, a decoupled spiking world model that separates a dual-timescale spiking state estimator, updated once per control step with fixed weights and adaptive thresholds, from a dissipative phase-space surrogate used for batched CPU Model Predictive Path Integral (MPPI) planning (1.74× faster than Deep GRU). To maintain closed-loop stability across contact impulses and multi-step rollouts, we train the surrogate offline with contact-window, symplectic, and null-space regularization—cutting unobservable null-space momentum distortion by two-thirds at zero inference cost—and close the visual loop through a kinematic trust region. In simulated event-camera 6-DOF manipulation spanning approach and loaded lifting, SpikeWM matches a parameter-equalized Deep GRU on nominal 31-step tasks (74.0% vs. 72.0% success; Continuous RSSM ≤10.3%) at 23.0 ms/step, while outperforming Deep GRU under unfiltered 1.0% background event noise (+44.0 pp) and achieving higher pooled success under zero-shot 4.80 kg payload shifts (+13.3 pp; higher on 2/3 seeds). Parameter-matched ablations against non-adaptive spiking (+14.0 pp) and continuous-rate SpikeWM-Rate (+14.7 pp) baselines isolate threshold adaptation as the main driver of contact and noise stability; failure analysis identifies terminal SO(3) orientation error as the primary remaining bottleneck, where Deep GRU retains an advantage on extended 5.0 s transport (20.0%–22.3% vs. 6.0%–8.3% success rate). Analytical per-operation modeling estimates 22.99 mW during active 20 Hz MPPI, matching SpikeWM-Rate while reducing planning power by 1.93× relative to Deep GRU and 1.84× relative to Continuous RSSM, with near-parity (1.02×) in full-pipeline standby.
             </p>
+          </details>
+          <details class="pub-videos">
+            <summary>Demo Videos (5)</summary>
+            <div class="pub-video-grid">
+              <figure class="pub-video-card">
+                <video controls preload="metadata" playsinline src="assets/videos/video1_nominal_31step.mp4"></video>
+                <figcaption>
+                  <strong>Nominal 31-Step PIL</strong>
+                  <span>1.55 s closed-loop approach, palm latch, and loaded lift.</span>
+                </figcaption>
+              </figure>
+              <figure class="pub-video-card">
+                <video controls preload="metadata" playsinline src="assets/videos/video2_noise_1pct_filter_off.mp4"></video>
+                <figcaption>
+                  <strong>1.0% Event Noise (Filter OFF)</strong>
+                  <span>Zero-shot robustness under unfiltered 1.0% background event noise.</span>
+                </figcaption>
+              </figure>
+              <figure class="pub-video-card">
+                <video controls preload="metadata" playsinline src="assets/videos/video3_payload_4_80kg_ood.mp4"></video>
+                <figcaption>
+                  <strong>4.80 kg Payload OOD</strong>
+                  <span>Zero-shot payload extrapolation above the 1.20–4.50 kg training range.</span>
+                </figcaption>
+              </figure>
+              <figure class="pub-video-card">
+                <video controls preload="metadata" playsinline src="assets/videos/video4_100step_transport.mp4"></video>
+                <figcaption>
+                  <strong>100-Step Transport (5.0 s)</strong>
+                  <span>Extended articulated transport with continuous trust-region gating.</span>
+                </figcaption>
+              </figure>
+              <figure class="pub-video-card">
+                <video controls preload="metadata" playsinline src="assets/videos/video5_so3_failure_analysis.mp4"></video>
+                <figcaption>
+                  <strong>SO(3) Failure Analysis</strong>
+                  <span>Terminal SO(3) orientation error bottleneck case.</span>
+                </figcaption>
+              </figure>
+            </div>
           </details>
         </li>
       </ol>
