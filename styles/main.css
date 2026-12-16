@@ -11,6 +11,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -28,6 +29,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -797,7 +799,10 @@ main {
   border-radius: var(--radius-md);
   display: grid;
   gap: var(--space-2);
-  transition: border-color var(--transition-fast);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card:hover .project-card-body,
@@ -805,28 +810,33 @@ main {
   border-color: var(--color-accent);
 }
 
+.project-card-has-cover:hover .project-card-body,
+.project-card-has-cover:focus-within .project-card-body {
+  transform: translateX(9.5rem);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.08);
+}
+
 .project-cover {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
+  inset-block: 0;
+  inset-inline-start: 0;
   z-index: 1;
-  inline-size: 100%;
-  block-size: clamp(11rem, 25vw, 15.5rem);
+  inline-size: 16rem;
   border: 1px solid var(--color-border);
-  border-block-end: 0;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-inline-end: 0;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
   background-color: #ffffff;
   overflow: hidden;
-  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.14);
+  box-shadow: -10px 6px 26px rgb(0 0 0 / 0.12);
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(1rem);
+  transform: translateX(1.5rem);
   transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 200ms ease,
-    visibility 0s linear 280ms,
-    border-color var(--transition-fast);
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 380ms ease,
+    visibility 0s linear 480ms,
+    border-color 320ms ease;
 }
 
 .project-card:hover .project-cover,
@@ -834,12 +844,12 @@ main {
   visibility: visible;
   opacity: 1;
   border-color: var(--color-accent);
-  transform: translateY(calc(-100% + var(--radius-md)));
+  transform: translateX(calc(-5.5rem + var(--radius-md)));
   transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 200ms ease,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 380ms ease,
     visibility 0s linear 0s,
-    border-color var(--transition-fast);
+    border-color 320ms ease;
 }
 
 .project-cover img {
@@ -848,6 +858,18 @@ main {
   block-size: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+@media (max-width: 64rem) {
+  .project-card-has-cover:hover .project-card-body,
+  .project-card-has-cover:focus-within .project-card-body {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .project-cover {
+    display: none;
+  }
 }
 
 .project-video-wrap {
