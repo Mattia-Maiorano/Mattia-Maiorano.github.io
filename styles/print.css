@@ -29,6 +29,7 @@
   .pub-controls,
   .pub-actions,
   .site-footer,
+  .project-cover,
   dialog {
     display: none !important;
   }
@@ -48,7 +49,7 @@
   }
 
   .pub-card,
-  .project-card {
+  .project-card-body {
     border: none;
     border-block-end: 1px solid #dddddd;
     border-radius: 0;

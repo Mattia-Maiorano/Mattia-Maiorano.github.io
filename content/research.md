@@ -12,6 +12,8 @@ thesis: Decouples a frozen dual-timescale ALIF spiking state estimator (`20 Hz`)
 tier: core
 context: Follow-up to SpikeWM
 badge: Code
+figure: assets/cover_cards/null_gauge.jpeg
+figure_alt: Double pendulum and coupled Van der Pol phase portrait for Fiber-Gauge Dynamics
 stack: PyTorch, Float64, v0.2.1, 2026
 thesis: Isolates null-space gauge invariance in decoupled latent dynamical models with frozen nonlinear decoders (`D = 32 → d = 4`).
 - **Numerical Precision:** Implemented exact `float64` Modified Gram–Schmidt projectors to evaluate `null_finite` regularization across 5 seeds and 100-step rollouts on planar double pendulum and coupled Van der Pol oscillators.
@@ -21,6 +23,8 @@ thesis: Isolates null-space gauge invariance in decoupled latent dynamical model
 tier: core
 context: MSc Project
 badge: Code
+figure: assets/cover_cards/robot_arm.jpeg
+figure_alt: Articulated robotic arm for Clumsy Dishwasher teleoperation stack
 stack: ROS 2, C++, MuJoCo, PyQt6, v0.14.0, 2026
 thesis: Multimodal teleoperation stack for handling fragile tableware in first-person view without haptic hardware.
 - **Control & Interface:** Maps voice input (`Faster-Whisper`) to 3D direction and RMS energy to speed, `MediaPipe` 5-finger curl to continuous grip force, and renders a PyQt6 force-halo cockpit over a `100 Hz` C++ adaptive DLS inverse-kinematics controller.
@@ -30,6 +34,8 @@ thesis: Multimodal teleoperation stack for handling fragile tableware in first-p
 tier: systems
 context: Academic Challenge (AML 2026/27)
 badge: Private
+figure: assets/cover_cards/cross_view.jpeg
+figure_alt: Cross-view semantic correspondence between two views of a kettle
 stack: PyTorch, DINOv2 / DINOv3, Spatial Softmax, 2026
 thesis: Cross-view semantic correspondence and affordance mapping pipeline pairing a frozen DINOv2/DINOv3 backbone with a hybrid affordance decoder.
 - **Architecture:** Combines 4-head cross-attention, a convolutional pyramid, and Spatial Softmax, refined with multi-scale TTA and Layer-11 feature blending.
@@ -39,6 +45,8 @@ thesis: Cross-view semantic correspondence and affordance mapping pipeline pairi
 tier: systems
 context: MSc Project
 badge: Code
+figure: assets/cover_cards/mark.jpeg
+figure_alt: Hat, sunglasses, and coat silhouette illustrating occluded face verification for M.A.R.K.
 stack: OpenCV, ONNX, 2025
 thesis: Occlusion-aware biometric verification system combining 4-zone anatomical slicing, YCrCb/Sobel exposure estimation, and learned score-level gating.
 - **Rejection Gating:** Adaptive rejection gate (`68.6%` FTA) intercepts `485` of `1,176` degraded impostors on ChokePoint that bypassed the holistic CNN baseline.
@@ -48,6 +56,8 @@ thesis: Occlusion-aware biometric verification system combining 4-zone anatomica
 tier: systems
 context: BSc Project (Sapienza)
 badge: Code
+figure: assets/cover_cards/dna.jpeg
+figure_alt: DNA double helix illustration for Multicore DNA Sequencing
 stack: C++, CUDA, MPI, OpenMP, 2025
 thesis: Parallel DNA sequence sampling implementations for Multicore Programming (A.Y. 2024/2025), comparing shared-memory OpenMP against hybrid CUDA + MPI.
 - **Shared-Memory & Single-GPU:** OpenMP with `reduction` reaches `10.5×–11×` speedup on 16 threads (`100k` sequence / `10k` patterns); single-process CUDA with pinned memory achieves `58.10×` speedup (`13.46 s` → `0.23 s` on `100k`/`100k`) and `24.14×–26.06×` on asymmetric workloads.

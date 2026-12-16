@@ -541,12 +541,21 @@ def build_html() -> str:
             pills = "".join(f'<li class="stack-pill">{html.escape(s)}</li>' for s in stack_list)
             stack_html = f'\n          <ul class="project-stack" aria-label="Tech stack">{pills}</ul>'
 
-        return f"""        <article class="project-card">
-          <div class="project-header">
-            <h3>{title_html}</h3>
-            {badges_html}
-          </div>{context_html}
-          <p class="project-thesis">{render_inline_md(thesis_str)}</p>{bullets_html}{media_html}{stack_html}
+        cover_html = ""
+        card_class = "project-card"
+        if figure_src:
+            card_class = "project-card project-card-has-cover"
+            alt_text = html.escape(figure_alt or f"{title_str} preview", quote=True)
+            cover_html = f'\n          <div class="project-cover">\n            <img src="{html.escape(figure_src, quote=True)}" alt="{alt_text}" loading="lazy" decoding="async">\n          </div>'
+
+        return f"""        <article class="{card_class}">{cover_html}
+          <div class="project-card-body">
+            <div class="project-header">
+              <h3>{title_html}</h3>
+              {badges_html}
+            </div>{context_html}
+            <p class="project-thesis">{render_inline_md(thesis_str)}</p>{bullets_html}{media_html}{stack_html}
+          </div>
         </article>"""
 
     core_projects = [p for p in projects if p.get("tier") == "core"]
