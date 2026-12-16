@@ -507,13 +507,7 @@ def build_html() -> str:
         media_html = ""
         if video_src:
             caption_attr = f' aria-label="{html.escape(video_label or title_str, quote=True)}"'
-            media_html = f"""          <div class="project-media">
-            <video autoplay loop muted playsinline controls preload="metadata" src="{html.escape(video_src, quote=True)}"{caption_attr}></video>
-          </div>"""
-        elif figure_src:
-            media_html = f"""          <div class="project-media">
-            <img src="{html.escape(figure_src, quote=True)}" alt="{html.escape(figure_alt or title_str, quote=True)}" loading="lazy">
-          </div>"""
+            media_html = f'\n          <div class="project-video-wrap">\n            <video autoplay loop muted playsinline controls preload="metadata" src="{html.escape(video_src, quote=True)}"{caption_attr}></video>\n          </div>'
 
         title_html = (
             f'<a href="{html.escape(url_str, quote=True)}" rel="noopener noreferrer">{html.escape(title_str)}</a>'
@@ -547,14 +541,11 @@ def build_html() -> str:
             stack_html = f'\n          <ul class="project-stack" aria-label="Tech stack">{pills}</ul>'
 
         return f"""        <article class="project-card">
-{media_html}
-          <div class="project-body">
-            <div class="project-header">
-              <h3>{title_html}</h3>
-              {badges_html}
-            </div>{context_html}
-            <p class="project-thesis">{render_inline_md(thesis_str)}</p>{bullets_html}{stack_html}
-          </div>
+          <div class="project-header">
+            <h3>{title_html}</h3>
+            {badges_html}
+          </div>{context_html}
+          <p class="project-thesis">{render_inline_md(thesis_str)}</p>{bullets_html}{media_html}{stack_html}
         </article>"""
 
     core_projects = [p for p in projects if p.get("tier") == "core"]

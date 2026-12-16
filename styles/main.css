@@ -774,17 +774,17 @@ main {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-4);
 }
 
 .project-card {
+  padding: var(--space-5);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: var(--space-2);
   transition: border-color var(--transition-fast);
 }
 
@@ -792,33 +792,28 @@ main {
   border-color: var(--color-accent);
 }
 
-.project-media {
+.project-video-wrap {
   inline-size: 100%;
+  max-inline-size: 28rem;
   aspect-ratio: 16 / 9;
-  background-color: #0d1117;
-  border-block-end: 1px solid var(--color-border);
+  margin-block: var(--space-2) 0;
+  background-color: #000;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
-.project-media img,
-.project-media video {
+.project-video-wrap video {
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
 
-.project-body {
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  flex: 1;
-}
-
 .project-header {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
@@ -876,26 +871,28 @@ a.project-badge:hover {
 
 .project-context {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--color-ink-muted);
   margin-block-end: 0;
+  max-inline-size: none;
 }
 
 .project-thesis {
   font-size: var(--text-sm);
   color: var(--color-ink);
   margin-block-end: 0;
-  line-height: 1.5;
+  line-height: 1.55;
+  max-inline-size: none;
 }
 
 .project-bullets {
   margin: var(--space-1) 0 0;
-  padding-inline-start: 1.05rem;
+  padding-inline-start: 1.15rem;
   display: grid;
   gap: 0.35rem;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--color-ink-muted);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .project-bullets strong {
