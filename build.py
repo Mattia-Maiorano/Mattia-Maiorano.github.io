@@ -392,6 +392,7 @@ def build_html() -> str:
   <meta name="description" content="{html.escape(meta['meta_description'], quote=True)}">
   <meta name="author" content="{html.escape(meta['name'], quote=True)}">
   <link rel="canonical" href="{html.escape(base_url, quote=True)}">
+  <meta name="google-site-verification" content="l6ix18vDv1JW7SPToI1IV8_-YJTv0iimnTuBcKVf6xE" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="profile">
