@@ -37,5 +37,6 @@ Pairing event-based spiking neural networks with online model predictive control
   month     = {dec},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24979025},
-  url       = {[https://zenodo.org/records/24979025](https://zenodo.org/records/24979025)}
+  url       = {https://zenodo.org/records/24979025}
 }
+```

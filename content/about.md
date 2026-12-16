@@ -1,7 +1,7 @@
 ---
 name: Mattia Maiorano
-subtitle: MSc Student in Computer Science
-affiliation: Department of Computer Science · Sapienza University of Rome
+subtitle: Research Engineer · World Models, Event-Based Vision & Real-Time Control
+affiliation: MSc Student in Computer Science · Sapienza University of Rome (Expected July 2027)
 affiliation_org: Department of Computer Science, Sapienza University of Rome
 email: mattiamaiorano02@gmail.com
 location: Rome, Italy
@@ -26,6 +26,4 @@ I am an MSc student in Computer Science at **Sapienza University of Rome** (expe
 
 My main focus is on world models, event-based perception, and model-based control for robotics. I am interested in making learned dynamics and visual state estimation reliable inside real-time control and tight compute budgets. Most of my recent work explores decoupling neuromorphic perception from physics-structured latent dynamics and understanding how latent-space geometry affects planning stability.
 
-Alongside this, I have previously worked on robotics software (ROS 2, C++, MuJoCo), MPI and CUDA algorithms and computer vision pipelines, giving me a practical engineering background that complements my research.
-
-You can reach me at [mattiamaiorano02@gmail.com](mailto:mattiamaiorano02@gmail.com) or [Maiorano.2009650@studenti.uniroma1.it](mailto:Maiorano.2009650@studenti.uniroma1.it).
+Alongside this, I have previously worked on robotics software (`ROS 2`, `C++`, `MuJoCo`), `MPI` and `CUDA` algorithms, and computer vision pipelines, giving me a practical engineering background that complements my research.

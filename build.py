@@ -21,25 +21,34 @@ OUTPUT_FILE = ROOT / "index.html"
 
 
 def render_inline_md(text: str) -> str:
-    """Convert inline Markdown (**bold**, *italic*, [label](url)) to safe HTML."""
+    """Convert inline Markdown (`code`, **bold**, *italic*, [label](url)) to safe HTML."""
     placeholders: list[str] = []
+
+    def _stash_code(match: re.Match[str]) -> str:
+        code_text = html.escape(match.group(1), quote=False)
+        token = f"\x00CODE{len(placeholders)}\x00"
+        placeholders.append(f"<code>{code_text}</code>")
+        return token
 
     def _stash_link(match: re.Match[str]) -> str:
         label = html.escape(match.group(1), quote=False)
         href = html.escape(match.group(2), quote=True)
         attrs = ' rel="noopener noreferrer"' if href.startswith(("http://", "https://")) else ""
-        token = f"\x00LINK{len(placeholders)}\x00"
+        token = f"\x00PH{len(placeholders)}\x00"
         placeholders.append(f'<a href="{href}"{attrs}>{label}</a>')
         return token
 
+    # Stash inline code first so *, _, and brackets inside code are preserved literally
+    with_code = re.sub(r"`([^`]+)`", _stash_code, text.strip())
     # Stash links before escaping so URLs and attributes remain intact
-    with_tokens = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _stash_link, text.strip())
+    with_tokens = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _stash_link, with_code)
     escaped = html.escape(with_tokens, quote=False)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
 
-    for idx, link_html in enumerate(placeholders):
-        escaped = escaped.replace(f"\x00LINK{idx}\x00", link_html)
+    for idx, snippet in enumerate(placeholders):
+        escaped = escaped.replace(f"\x00CODE{idx}\x00", snippet)
+        escaped = escaped.replace(f"\x00PH{idx}\x00", snippet)
     return escaped
 
 
@@ -104,6 +113,7 @@ def parse_publications(path: Path) -> list[dict[str, object]]:
 
         abstract = ""
         bibtex = ""
+        highlights: list[str] = []
         videos: list[tuple[str, str, str]] = []
         for sec in sections[1:]:
             sec_title, *sec_lines = sec.splitlines()
@@ -111,6 +121,11 @@ def parse_publications(path: Path) -> list[dict[str, object]]:
             heading = sec_title.strip().lower()
             if heading == "abstract":
                 abstract = " ".join(line.strip() for line in sec_lines if line.strip())
+            elif heading == "highlights":
+                for line in sec_lines:
+                    stripped = line.strip()
+                    if stripped.startswith(("- ", "* ")):
+                        highlights.append(stripped[2:].strip())
             elif heading == "videos":
                 for line in sec_lines:
                     stripped = line.strip().lstrip("-*").strip()
@@ -144,19 +159,20 @@ def parse_publications(path: Path) -> list[dict[str, object]]:
             "venue": meta.get("venue", ""),
             "links": links,
             "abstract": abstract,
+            "highlights": highlights,
             "videos": videos,
             "bibtex": bibtex,
         })
     return pubs
 
 
-def parse_research(path: Path) -> list[dict[str, str]]:
-    """Parse content/research.md into project card dictionaries."""
+def parse_research(path: Path) -> list[dict[str, object]]:
+    """Parse content/research.md into structured project card dictionaries."""
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return []
 
-    projects: list[dict[str, str]] = []
+    projects: list[dict[str, object]] = []
     blocks = re.split(r"(?m)^##\s+", text)
     for block in blocks:
         block = block.strip()
@@ -169,20 +185,45 @@ def parse_research(path: Path) -> list[dict[str, str]]:
         else:
             title, url = header.strip(), ""
 
-        meta = ""
+        kv: dict[str, str] = {}
+        bullets: list[str] = []
         desc_lines: list[str] = []
+        kv_keys = {
+            "tier", "context", "badge", "preprint_url",
+            "video", "video_label", "figure", "figure_alt",
+            "stack", "thesis", "meta",
+        }
         for line in rest:
             stripped = line.strip()
-            if stripped.startswith("meta:") and not meta:
-                meta = stripped.split(":", 1)[1].strip()
-            elif stripped:
+            if not stripped:
+                continue
+            if ":" in stripped and not stripped.startswith(("- ", "* ")):
+                key, val = stripped.split(":", 1)
+                key_norm = key.strip().lower()
+                if key_norm in kv_keys:
+                    kv[key_norm] = val.strip()
+                    continue
+            if stripped.startswith(("- ", "* ")):
+                bullets.append(stripped[2:].strip())
+            else:
                 desc_lines.append(stripped)
 
+        stack = [s.strip() for s in kv.get("stack", "").split(",") if s.strip()]
         projects.append({
             "title": title,
             "url": url,
-            "meta": meta,
-            "description": " ".join(desc_lines),
+            "tier": kv.get("tier", "core").lower(),
+            "context": kv.get("context", ""),
+            "badge": kv.get("badge", "Code" if url else "Private"),
+            "preprint_url": kv.get("preprint_url", ""),
+            "video": kv.get("video", ""),
+            "video_label": kv.get("video_label", ""),
+            "figure": kv.get("figure", ""),
+            "figure_alt": kv.get("figure_alt", ""),
+            "stack": stack,
+            "thesis": kv.get("thesis", " ".join(desc_lines)),
+            "bullets": bullets,
+            "meta": kv.get("meta", ""),
         })
     return projects
 
@@ -356,6 +397,17 @@ def build_html() -> str:
               BibTeX
             </button>"""
 
+        highlights_block = ""
+        pub_highlights: list[str] = pub["highlights"]  # type: ignore[assignment]
+        if pub_highlights:
+            hl_items = "\n".join(
+                f"              <li>{render_inline_md(item)}</li>"
+                for item in pub_highlights
+            )
+            highlights_block = f"""          <ul class="pub-highlights">
+{hl_items}
+          </ul>"""
+
         abstract_block = ""
         if pub["abstract"]:
             abstract_block = f"""          <details class="pub-abstract">
@@ -414,6 +466,7 @@ def build_html() -> str:
 {bibtex_btn}
           </div>
 
+{highlights_block}
 {abstract_block}
 {videos_block}
         </li>"""
@@ -422,17 +475,92 @@ def build_html() -> str:
     pub_total = len(pubs)
     pub_noun = "publication" if pub_total == 1 else "publications"
     pub_count_text = f"Showing {pub_total} of {pub_total} {pub_noun}"
+    pub_controls_html = ""
+    if pub_total >= 4:
+        pub_controls_html = f"""      <div class="pub-controls">
+        <div class="filter-group" role="group" aria-label="Filter publications by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="selected" aria-pressed="false">Selected</button>
+          <button type="button" class="filter-btn" data-filter="journal" aria-pressed="false">Journal</button>
+          <button type="button" class="filter-btn" data-filter="conference" aria-pressed="false">Conference</button>
+          <button type="button" class="filter-btn" data-filter="preprint" aria-pressed="false">Preprint</button>
+        </div>
 
-    projects_html = "\n\n".join(
-        f"""        <article class="project-card">
-          <h3>{f'<a href="{html.escape(proj["url"], quote=True)}" rel="noopener noreferrer">{html.escape(proj["title"])}</a>' if proj["url"] else html.escape(proj["title"])}</h3>
-          <p>
-            {render_inline_md(proj['description'])}
-          </p>
-          <span class="project-meta">{html.escape(proj['meta'])}</span>
+        <p class="pub-count" id="pub-count" aria-live="polite">{pub_count_text}</p>
+      </div>
+"""
+
+    def _render_project_card(proj: dict[str, object]) -> str:
+        title_str = str(proj["title"])
+        url_str = str(proj["url"])
+        context_str = str(proj["context"])
+        badge_str = str(proj["badge"])
+        preprint_url = str(proj["preprint_url"])
+        video_src = str(proj["video"])
+        video_label = str(proj["video_label"])
+        figure_src = str(proj["figure"])
+        figure_alt = str(proj["figure_alt"])
+        thesis_str = str(proj["thesis"])
+        bullets_list: list[str] = proj["bullets"]  # type: ignore[assignment]
+        stack_list: list[str] = proj["stack"]  # type: ignore[assignment]
+
+        media_html = ""
+        if video_src:
+            caption_attr = f' aria-label="{html.escape(video_label or title_str, quote=True)}"'
+            media_html = f"""          <div class="project-media">
+            <video autoplay loop muted playsinline controls preload="metadata" src="{html.escape(video_src, quote=True)}"{caption_attr}></video>
+          </div>"""
+        elif figure_src:
+            media_html = f"""          <div class="project-media">
+            <img src="{html.escape(figure_src, quote=True)}" alt="{html.escape(figure_alt or title_str, quote=True)}" loading="lazy">
+          </div>"""
+
+        title_html = (
+            f'<a href="{html.escape(url_str, quote=True)}" rel="noopener noreferrer">{html.escape(title_str)}</a>'
+            if url_str
+            else html.escape(title_str)
+        )
+
+        badges: list[str] = []
+        if preprint_url:
+            badges.append(
+                f'<a class="project-badge project-badge-accent" href="{html.escape(preprint_url, quote=True)}" rel="noopener noreferrer">Preprint</a>'
+            )
+        if url_str:
+            badges.append(
+                f'<a class="project-badge" href="{html.escape(url_str, quote=True)}" rel="noopener noreferrer">{html.escape(badge_str)}</a>'
+            )
+        elif badge_str:
+            badges.append(f'<span class="project-badge project-badge-muted">{html.escape(badge_str)}</span>')
+
+        badges_html = f'<div class="project-badges">{"".join(badges)}</div>' if badges else ""
+        context_html = f'\n          <p class="project-context">{html.escape(context_str)}</p>' if context_str else ""
+
+        bullets_html = ""
+        if bullets_list:
+            items = "\n".join(f"            <li>{render_inline_md(b)}</li>" for b in bullets_list)
+            bullets_html = f'\n          <ul class="project-bullets">\n{items}\n          </ul>'
+
+        stack_html = ""
+        if stack_list:
+            pills = "".join(f'<li class="stack-pill">{html.escape(s)}</li>' for s in stack_list)
+            stack_html = f'\n          <ul class="project-stack" aria-label="Tech stack">{pills}</ul>'
+
+        return f"""        <article class="project-card">
+{media_html}
+          <div class="project-body">
+            <div class="project-header">
+              <h3>{title_html}</h3>
+              {badges_html}
+            </div>{context_html}
+            <p class="project-thesis">{render_inline_md(thesis_str)}</p>{bullets_html}{stack_html}
+          </div>
         </article>"""
-        for proj in projects
-    )
+
+    core_projects = [p for p in projects if p.get("tier") == "core"]
+    systems_projects = [p for p in projects if p.get("tier") != "core"]
+    core_projects_html = "\n\n".join(_render_project_card(p) for p in core_projects)
+    systems_projects_html = "\n\n".join(_render_project_card(p) for p in systems_projects)
 
     last_updated = meta.get("last_updated") or datetime.now().strftime("%Y-%m-%d")
     last_updated_display = format_display_date(last_updated)
@@ -594,19 +722,7 @@ def build_html() -> str:
     <section id="publications" class="page-section" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
 
-      <div class="pub-controls">
-        <div class="filter-group" role="group" aria-label="Filter publications by category">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="selected" aria-pressed="false">Selected</button>
-          <button type="button" class="filter-btn" data-filter="journal" aria-pressed="false">Journal</button>
-          <button type="button" class="filter-btn" data-filter="conference" aria-pressed="false">Conference</button>
-          <button type="button" class="filter-btn" data-filter="preprint" aria-pressed="false">Preprint</button>
-        </div>
-
-        <p class="pub-count" id="pub-count" aria-live="polite">{pub_count_text}</p>
-      </div>
-
-      <ol class="pub-list" id="pub-list">
+{pub_controls_html}      <ol class="pub-list" id="pub-list">
 {chr(10).join(pub_cards_html)}
       </ol>
     </section>
@@ -615,10 +731,20 @@ def build_html() -> str:
          4. Research Projects & Open-Source Software
          ==================================================================== -->
     <section id="research" class="page-section" aria-labelledby="research-heading">
-      <h2 id="research-heading">Research Projects</h2>
+      <h2 id="research-heading">Research &amp; Engineering</h2>
 
-      <div class="projects-grid">
-{projects_html}
+      <div class="project-tier">
+        <h3 class="tier-heading">Core Research &amp; Embodied Systems</h3>
+        <div class="projects-grid">
+{core_projects_html}
+        </div>
+      </div>
+
+      <div class="project-tier">
+        <h3 class="tier-heading">Perception &amp; High-Performance Computing</h3>
+        <div class="projects-grid">
+{systems_projects_html}
+        </div>
       </div>
     </section>
   </main>

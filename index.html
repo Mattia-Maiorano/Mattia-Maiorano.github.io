@@ -57,7 +57,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Mattia Maiorano",
-      "jobTitle": "MSc Student in Computer Science",
+      "jobTitle": "Research Engineer \u00b7 World Models, Event-Based Vision & Real-Time Control",
       "affiliation": {
         "@type": "Organization",
         "name": "Department of Computer Science, Sapienza University of Rome"
@@ -145,8 +145,8 @@
 
         <div>
           <h1 id="main-heading" tabindex="-1">Mattia Maiorano</h1>
-          <p class="hero-subtitle">MSc Student in Computer Science</p>
-          <p class="hero-affiliation">Department of Computer Science · Sapienza University of Rome</p>
+          <p class="hero-subtitle">Research Engineer · World Models, Event-Based Vision &amp; Real-Time Control</p>
+          <p class="hero-affiliation">MSc Student in Computer Science · Sapienza University of Rome (Expected July 2027)</p>
 
           <div class="hero-bio">
             <p>
@@ -156,10 +156,7 @@
               My main focus is on world models, event-based perception, and model-based control for robotics. I am interested in making learned dynamics and visual state estimation reliable inside real-time control and tight compute budgets. Most of my recent work explores decoupling neuromorphic perception from physics-structured latent dynamics and understanding how latent-space geometry affects planning stability.
             </p>
             <p>
-              Alongside this, I have previously worked on robotics software (ROS 2, C++, MuJoCo), MPI and CUDA algorithms and computer vision pipelines, giving me a practical engineering background that complements my research.
-            </p>
-            <p>
-              You can reach me at <a href="mailto:mattiamaiorano02@gmail.com">mattiamaiorano02@gmail.com</a> or <a href="mailto:Maiorano.2009650@studenti.uniroma1.it">Maiorano.2009650@studenti.uniroma1.it</a>.
+              Alongside this, I have previously worked on robotics software (<code>ROS 2</code>, <code>C++</code>, <code>MuJoCo</code>), <code>MPI</code> and <code>CUDA</code> algorithms, and computer vision pipelines, giving me a practical engineering background that complements my research.
             </p>
           </div>
 
@@ -220,7 +217,7 @@
         <li class="news-item">
           <time class="news-date" datetime="2026-12">Dec 2026</time>
           <p class="news-text">
-            Completed the empirical benchmark for <strong>Fiber-Gauge Dynamics</strong> (`v0.2.1`), isolating when null-space regularization improves versus degrades decoupled latent rollouts.
+            Completed the empirical benchmark for <strong>Fiber-Gauge Dynamics</strong> (<code>v0.2.1</code>), isolating when null-space regularization improves versus degrades decoupled latent rollouts.
           </p>
         </li>
         <li class="news-item">
@@ -232,7 +229,7 @@
         <li class="news-item">
           <time class="news-date" datetime="2025-10">Oct 2025</time>
           <p class="news-text">
-            Completed my BSc in Computer Science (`108/110`) at Sapienza University of Rome with a thesis on mitigating network traffic fingerprinting via packet aggregation and splitting.
+            Completed my BSc in Computer Science (<code>108/110</code>) at Sapienza University of Rome with a thesis on mitigating network traffic fingerprinting via packet aggregation and splitting.
           </p>
         </li>
       </ul>
@@ -243,18 +240,6 @@
          ==================================================================== -->
     <section id="publications" class="page-section" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
-
-      <div class="pub-controls">
-        <div class="filter-group" role="group" aria-label="Filter publications by category">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="selected" aria-pressed="false">Selected</button>
-          <button type="button" class="filter-btn" data-filter="journal" aria-pressed="false">Journal</button>
-          <button type="button" class="filter-btn" data-filter="conference" aria-pressed="false">Conference</button>
-          <button type="button" class="filter-btn" data-filter="preprint" aria-pressed="false">Preprint</button>
-        </div>
-
-        <p class="pub-count" id="pub-count" aria-live="polite">Showing 1 of 1 publication</p>
-      </div>
 
       <ol class="pub-list" id="pub-list">
         <li class="pub-card" data-type="preprint" data-selected="true">
@@ -287,21 +272,26 @@
               class="pub-action-btn"
               data-bibtex-trigger
               data-bibtex-title="SpikeWM: Decoupling Event-Based Perception from Phase-Space MPC"
-              data-bibtex="```bibtex
-@misc{maiorano2026spikewm,
+              data-bibtex="@misc{maiorano2026spikewm,
   author    = {Maiorano, Mattia},
   title     = {SpikeWM: Decoupling Event-Based Perception from Phase-Space MPC},
   year      = {2026},
   month     = {dec},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24979025},
-  url       = {[https://zenodo.org/records/24979025](https://zenodo.org/records/24979025)}
+  url       = {https://zenodo.org/records/24979025}
 }"
             >
               BibTeX
             </button>
           </div>
 
+          <ul class="pub-highlights">
+              <li><strong>Decoupled perception and planning:</strong> Separates a frozen dual-timescale ALIF state estimator (updated once per 20 Hz step) from a compact phase-space surrogate running batched CPU MPPI (768 rollouts/step), sustaining <code>23.0 ms/step</code> (<code>1.74×</code> faster than Deep GRU) at <code>22.99 mW</code> analytical active planning power (<code>1.93×</code> lower).</li>
+              <li><strong>Symplectic stabilization and null-space regularization:</strong> Trains the dissipative semi-implicit Euler surrogate offline with contact-window rollouts, symplectic Jacobian alignment, and null-space gauge invariance over the frozen decoder's 26-D null space—cutting unobservable momentum distortion by <code>66.7%</code> at zero inference cost.</li>
+              <li><strong>Closed-loop manipulation performance:</strong> Matches parameter-equalized Deep GRU on nominal 31-step 6-DOF tasks (<code>74.0%</code> vs. <code>72.0%</code>; Continuous RSSM <code>≤ 10.3%</code>) while outperforming it under unfiltered <code>1.0%</code> background event noise (<code>+44.0 pp</code>) and zero-shot <code>4.80 kg</code> payload shifts (<code>+13.3 pp</code> pooled; higher on <code>2/3</code> seeds), it slightly underperforms on longer horizons (<code>8.3%</code> vs. <code>20.0%</code>, with an absolute difference of <code>1-2cm</code>).</li>
+              <li><strong>Mechanistic ablations and bottleneck:</strong> Parameter-matched comparisons (<code>317.9k</code> active parameters) isolate adaptive firing thresholds—rather than binary spiking alone—as the driver of contact and noise stability (<code>+14.0 pp</code> over LIF, <code>+14.7 pp</code> over continuous-rate), while failure analysis pinpoints terminal <code>SO(3)</code> orientation error (<code>59.0%</code> of failures) as the main bottleneck on 5.0 s articulated transport.</li>
+          </ul>
           <details class="pub-abstract">
             <summary>Abstract</summary>
             <p>
@@ -356,48 +346,120 @@
          4. Research Projects & Open-Source Software
          ==================================================================== -->
     <section id="research" class="page-section" aria-labelledby="research-heading">
-      <h2 id="research-heading">Research Projects</h2>
+      <h2 id="research-heading">Research &amp; Engineering</h2>
 
-      <div class="projects-grid">
+      <div class="project-tier">
+        <h3 class="tier-heading">Core Research &amp; Embodied Systems</h3>
+        <div class="projects-grid">
         <article class="project-card">
-          <h3><a href="https://github.com/Mattia-Maiorano/fiber-gauge-dynamics" rel="noopener noreferrer">Fiber-Gauge Dynamics</a></h3>
-          <p>
-            Follow-up study to <em>SpikeWM</em> isolating null-space gauge invariance in decoupled latent dynamical models with frozen nonlinear decoders ($D = 32 \to d = 4$), implemented with exact `float64` Modified Gram–Schmidt projectors. Across 5 seeds and 100-step rollouts on planar double pendulum and coupled Van der Pol oscillators, `null_finite` cuts null-space distortion sharply (`0.2013` vs. `0.4689` on double pendulum; `0.0076` vs. `0.0114` on Van der Pol), yet degrades long-horizon open-loop MSE (`1.477` vs. `1.175` and `0.0433` vs. `0.0044`). Without external contact impulses or payload shifts, enforcing null-space invariance over-constrains autonomous dynamics clarifies the regime where the regularizer pays off.
-          </p>
-          <span class="project-meta">Research Follow-Up · PyTorch · v0.2.1 · 2026</span>
+          <div class="project-media">
+            <video autoplay loop muted playsinline controls preload="metadata" src="assets/videos/video1_nominal_31step.mp4" aria-label="Nominal 31-step closed-loop rollout (20 Hz MPPI)"></video>
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <h3><a href="https://github.com/Mattia-Maiorano/SpikeWM" rel="noopener noreferrer">SpikeWM</a></h3>
+              <div class="project-badges"><a class="project-badge project-badge-accent" href="https://zenodo.org/records/24979025" rel="noopener noreferrer">Preprint</a><a class="project-badge" href="https://github.com/Mattia-Maiorano/SpikeWM" rel="noopener noreferrer">Code</a></div>
+            </div>
+          <p class="project-context">Preprint · Zenodo &amp; GitHub</p>
+            <p class="project-thesis">Decouples a frozen dual-timescale ALIF spiking state estimator (<code>20 Hz</code>) from a dissipative phase-space surrogate for batched CPU MPPI (<code>768</code> rollouts/step).</p>
+          <ul class="project-bullets">
+            <li><strong>Systems &amp; Regularization:</strong> Trained offline with contact-window rollouts, symplectic Jacobian alignment, and null-space gauge invariance over the frozen decoder's 26-D null space—sustaining <code>23.0 ms/step</code> (<code>1.74×</code> faster than Deep GRU) at <code>22.99 mW</code> active planning power.</li>
+            <li><strong>Closed-Loop Outcome:</strong> Matches Deep GRU on nominal 31-step 6-DOF tasks (<code>74.0%</code> vs. <code>72.0%</code>; Continuous RSSM <code>≤ 10.3%</code>) while outperforming it under unfiltered <code>1.0%</code> background event noise (<code>+44.0 pp</code>) and zero-shot <code>4.80 kg</code> payload shifts (<code>+13.3 pp</code> pooled).</li>
+          </ul>
+          <ul class="project-stack" aria-label="Tech stack"><li class="stack-pill">PyTorch</li><li class="stack-pill">ALIF / SNN</li><li class="stack-pill">MPPI</li><li class="stack-pill">Symplectic Euler</li><li class="stack-pill">2026</li></ul>
+          </div>
         </article>
 
         <article class="project-card">
-          <h3><a href="https://github.com/Mattia-Maiorano/clumsy-dishwasher" rel="noopener noreferrer">Clumsy Dishwasher</a></h3>
-          <p>
-            Multimodal teleoperation stack for handling fragile tableware in first-person view without haptic hardware. Voice input (Faster-Whisper) maps continuous semantics to 3D direction and RMS energy to speed, while MediaPipe extracts a 5-finger curl index to command continuous grip force. To prevent both Coulomb slip and breakage, a PyQt6 cockpit renders a visual force substitute (color-coded halo and breakage threshold) over a 100 Hz C++ adaptive DLS inverse-kinematics controller and a 500 Hz MuJoCo simulation.
-          </p>
-          <span class="project-meta">MSc Project · ROS 2 / C++ / MuJoCo · v0.14.0 · 2026</span>
+
+          <div class="project-body">
+            <div class="project-header">
+              <h3><a href="https://github.com/Mattia-Maiorano/fiber-gauge-dynamics" rel="noopener noreferrer">Fiber-Gauge Dynamics</a></h3>
+              <div class="project-badges"><a class="project-badge" href="https://github.com/Mattia-Maiorano/fiber-gauge-dynamics" rel="noopener noreferrer">Code</a></div>
+            </div>
+          <p class="project-context">Follow-up to SpikeWM</p>
+            <p class="project-thesis">Isolates null-space gauge invariance in decoupled latent dynamical models with frozen nonlinear decoders (<code>D = 32 → d = 4</code>).</p>
+          <ul class="project-bullets">
+            <li><strong>Numerical Precision:</strong> Implemented exact <code>float64</code> Modified Gram–Schmidt projectors to evaluate <code>null_finite</code> regularization across 5 seeds and 100-step rollouts on planar double pendulum and coupled Van der Pol oscillators.</li>
+            <li><strong>Key Finding:</strong> Cuts null-space distortion sharply (<code>0.2013</code> vs. <code>0.4689</code> on double pendulum; <code>0.0076</code> vs. <code>0.0114</code> on Van der Pol), while increasing autonomous open-loop MSE (<code>1.477</code> vs. <code>1.175</code> and <code>0.0433</code> vs. <code>0.0044</code>)—pinpointing external contact impulses and payload shifts as the regime where null-space invariance pays off.</li>
+          </ul>
+          <ul class="project-stack" aria-label="Tech stack"><li class="stack-pill">PyTorch</li><li class="stack-pill">Float64</li><li class="stack-pill">v0.2.1</li><li class="stack-pill">2026</li></ul>
+          </div>
         </article>
 
         <article class="project-card">
-          <h3>CrossView Part Matching</h3>
-          <p>
-            Cross-view semantic correspondence and affordance mapping pipeline pairing a frozen DINOv2/DINOv3 backbone with a hybrid affordance decoder (4-head cross-attention, convolutional pyramid, and Spatial Softmax). Lifts zero-shot DINOv2 from `50.20%` PCK@0.10 (`26.10%` PCK@0.05) to `70.14%` (`56.16%` PCK@0.05), reaching `70.96%` PCK@0.10 with multi-scale TTA and Layer-11 blending (`-10.5%` mean pixel error: `39.03 px` vs. `41.95 px`).
-          </p>
-          <span class="project-meta">Academic Challenge (AML 2026/27) · PyTorch · Private Repo · 2026</span>
+
+          <div class="project-body">
+            <div class="project-header">
+              <h3><a href="https://github.com/Mattia-Maiorano/clumsy-dishwasher" rel="noopener noreferrer">Clumsy Dishwasher</a></h3>
+              <div class="project-badges"><a class="project-badge" href="https://github.com/Mattia-Maiorano/clumsy-dishwasher" rel="noopener noreferrer">Code</a></div>
+            </div>
+          <p class="project-context">MSc Project</p>
+            <p class="project-thesis">Multimodal teleoperation stack for handling fragile tableware in first-person view without haptic hardware.</p>
+          <ul class="project-bullets">
+            <li><strong>Control &amp; Interface:</strong> Maps voice input (<code>Faster-Whisper</code>) to 3D direction and RMS energy to speed, <code>MediaPipe</code> 5-finger curl to continuous grip force, and renders a PyQt6 force-halo cockpit over a <code>100 Hz</code> C++ adaptive DLS inverse-kinematics controller.</li>
+            <li><strong>Real-Time Simulation:</strong> Closed-loop <code>500 Hz</code> MuJoCo physics simulation preventing both Coulomb slip and tableware breakage via visual breakage-threshold feedback.</li>
+          </ul>
+          <ul class="project-stack" aria-label="Tech stack"><li class="stack-pill">ROS 2</li><li class="stack-pill">C++</li><li class="stack-pill">MuJoCo</li><li class="stack-pill">PyQt6</li><li class="stack-pill">v0.14.0</li><li class="stack-pill">2026</li></ul>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div class="project-tier">
+        <h3 class="tier-heading">Perception &amp; High-Performance Computing</h3>
+        <div class="projects-grid">
+        <article class="project-card">
+
+          <div class="project-body">
+            <div class="project-header">
+              <h3>CrossView Part Matching</h3>
+              <div class="project-badges"><span class="project-badge project-badge-muted">Private</span></div>
+            </div>
+          <p class="project-context">Academic Challenge (AML 2026/27)</p>
+            <p class="project-thesis">Cross-view semantic correspondence and affordance mapping pipeline pairing a frozen DINOv2/DINOv3 backbone with a hybrid affordance decoder.</p>
+          <ul class="project-bullets">
+            <li><strong>Architecture:</strong> Combines 4-head cross-attention, a convolutional pyramid, and Spatial Softmax, refined with multi-scale TTA and Layer-11 feature blending.</li>
+            <li><strong>Quantitative Outcome:</strong> Lifts zero-shot DINOv2 from <code>50.20%</code> PCK@0.10 (<code>26.10%</code> PCK@0.05) to <code>70.14%</code> (<code>56.16%</code> PCK@0.05), reaching <code>70.96%</code> PCK@0.10 (<code>-10.5%</code> mean pixel error: <code>39.03 px</code> vs. <code>41.95 px</code>).</li>
+          </ul>
+          <ul class="project-stack" aria-label="Tech stack"><li class="stack-pill">PyTorch</li><li class="stack-pill">DINOv2 / DINOv3</li><li class="stack-pill">Spatial Softmax</li><li class="stack-pill">2026</li></ul>
+          </div>
         </article>
 
         <article class="project-card">
-          <h3><a href="https://github.com/Mattia-Maiorano/MARK-anti-occlusion-face-verification" rel="noopener noreferrer">M.A.R.K. — Anti-Occlusion Face Verification</a></h3>
-          <p>
-            Occlusion-aware biometric verification system combining 4-zone anatomical slicing, YCrCb/Sobel exposure estimation, and learned score-level gating. On ChokePoint, it reduces EER over a holistic CNN baseline on clean (`1.58%` vs. `2.33%`), upper-occluded (`9.25%` vs. `10.00%`), and dual-occluded faces (`32.95%` vs. `42.00%`), where an adaptive rejection gate (`68.6%` FTA) intercepts `485` of `1,176` degraded impostors that bypassed the baseline.
-          </p>
-          <span class="project-meta">MSc Project · OpenCV / ONNX · 2025</span>
+
+          <div class="project-body">
+            <div class="project-header">
+              <h3><a href="https://github.com/Mattia-Maiorano/MARK-anti-occlusion-face-verification" rel="noopener noreferrer">M.A.R.K. — Anti-Occlusion Face Verification</a></h3>
+              <div class="project-badges"><a class="project-badge" href="https://github.com/Mattia-Maiorano/MARK-anti-occlusion-face-verification" rel="noopener noreferrer">Code</a></div>
+            </div>
+          <p class="project-context">MSc Project</p>
+            <p class="project-thesis">Occlusion-aware biometric verification system combining 4-zone anatomical slicing, YCrCb/Sobel exposure estimation, and learned score-level gating.</p>
+          <ul class="project-bullets">
+            <li><strong>Rejection Gating:</strong> Adaptive rejection gate (<code>68.6%</code> FTA) intercepts <code>485</code> of <code>1,176</code> degraded impostors on ChokePoint that bypassed the holistic CNN baseline.</li>
+            <li><strong>Verification Outcome:</strong> Reduces EER over the holistic CNN baseline on clean (<code>1.58%</code> vs. <code>2.33%</code>), upper-occluded (<code>9.25%</code> vs. <code>10.00%</code>), and dual-occluded faces (<code>32.95%</code> vs. <code>42.00%</code>).</li>
+          </ul>
+          <ul class="project-stack" aria-label="Tech stack"><li class="stack-pill">OpenCV</li><li class="stack-pill">ONNX</li><li class="stack-pill">2025</li></ul>
+          </div>
         </article>
 
         <article class="project-card">
-          <h3><a href="https://github.com/Mattia-Maiorano/Multicore-DNA-Sequencing" rel="noopener noreferrer">Multicore DNA Sequencing</a></h3>
-          <p>
-            Parallel DNA sequence sampling implementations for Multicore Programming (A.Y. 2024/2025), comparing shared-memory OpenMP against hybrid CUDA + MPI. OpenMP with `reduction` reaches `10.5×–11×` speedup on 16 threads (`100k` sequence / `10k` patterns). Single-process CUDA with pinned memory achieves `58.10×` speedup (`13.46 s` → `0.23 s` on `100k`/`100k`) and `24.14×–26.06×` on asymmetric workloads, adding `1.54×–2.23×` multi-GPU scaling across two MPI processes with `MPI_Reduce`.
-          </p>
-          <span class="project-meta">BSc Project (Sapienza) · C++ / CUDA / MPI · 2025</span>
+
+          <div class="project-body">
+            <div class="project-header">
+              <h3><a href="https://github.com/Mattia-Maiorano/Multicore-DNA-Sequencing" rel="noopener noreferrer">Multicore DNA Sequencing</a></h3>
+              <div class="project-badges"><a class="project-badge" href="https://github.com/Mattia-Maiorano/Multicore-DNA-Sequencing" rel="noopener noreferrer">Code</a></div>
+            </div>
+          <p class="project-context">BSc Project (Sapienza)</p>
+            <p class="project-thesis">Parallel DNA sequence sampling implementations for Multicore Programming (A.Y. 2024/2025), comparing shared-memory OpenMP against hybrid CUDA + MPI.</p>
+          <ul class="project-bullets">
+            <li><strong>Shared-Memory &amp; Single-GPU:</strong> OpenMP with <code>reduction</code> reaches <code>10.5×–11×</code> speedup on 16 threads (<code>100k</code> sequence / <code>10k</code> patterns); single-process CUDA with pinned memory achieves <code>58.10×</code> speedup (<code>13.46 s</code> → <code>0.23 s</code> on <code>100k</code>/<code>100k</code>) and <code>24.14×–26.06×</code> on asymmetric workloads.</li>
+            <li><strong>Multi-GPU Scaling:</strong> Adds <code>1.54×–2.23×</code> multi-GPU scaling across two MPI processes using <code>MPI_Reduce</code>.</li>
+          </ul>
+          <ul class="project-stack" aria-label="Tech stack"><li class="stack-pill">C++</li><li class="stack-pill">CUDA</li><li class="stack-pill">MPI</li><li class="stack-pill">OpenMP</li><li class="stack-pill">2025</li></ul>
+          </div>
         </article>
+        </div>
       </div>
     </section>
   </main>
