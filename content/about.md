@@ -1,13 +1,13 @@
 ---
 name: Mattia Maiorano
-subtitle: Research Engineer · World Models, Event-Based Vision & Real-Time Control
-affiliation: MSc Student in Computer Science · Sapienza University of Rome (Expected July 2027)
+subtitle: Researcher · World Models, Event-Based Vision & Real-Time Control
+affiliation: MSc Student in Computer Science · Sapienza University of Rome
 affiliation_org: Department of Computer Science, Sapienza University of Rome
 email: mattiamaiorano02@gmail.com
 location: Rome, Italy
 url: https://mattia-maiorano.github.io/
-site_title: Mattia Maiorano — Research & Engineering
-meta_description: Mattia Maiorano — MSc Computer Science student working on world models, event-based perception, and model-based control for robotics.
+site_title: Mattia Maiorano - Profile Page
+meta_description: Mattia Maiorano — Researcher working on world models, event-based perception, and model-based control for robotics.
 og_description: Research and engineering in world models, event-based perception, and model-based robotic control by Mattia Maiorano.
 portrait: assets/portrait.jpg
 portrait_alt: Portrait of Mattia Maiorano
@@ -18,11 +18,11 @@ orcid: https://orcid.org/0009-0002-9056-0986
 github: https://github.com/Mattia-Maiorano
 scholar:
 source_repo: https://github.com/Mattia-Maiorano/Mattia-Maiorano.github.io
-last_updated: 2026-12-16
+last_updated: 2026-12-17
 interests: World Models, Model-Based Control, Event-Based Vision, Spiking Neural Networks, Robotic Manipulation
 ---
 
-I am an MSc student in Computer Science at **Sapienza University of Rome** (expected July 2027), where I also completed my BSc in October 2025 (108/110).
+I am an MSc student in Computer Science at **Sapienza University of Rome** (expected to graduate in July 2027), where I also completed my BSc in October 2025 (108/110).
 
 My main focus is on world models, event-based perception, and model-based control for robotics. I am interested in making learned dynamics and visual state estimation reliable inside real-time control and tight compute budgets. Most of my recent work explores decoupling neuromorphic perception from physics-structured latent dynamics and understanding how latent-space geometry affects planning stability.
 
