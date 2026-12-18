@@ -13,7 +13,7 @@ portrait: assets/portrait.jpg
 portrait_alt: Portrait of Mattia Maiorano
 portrait_width: 1760
 portrait_height: 2357
-cv: assets/cv.pdf
+cv: assets/CV.pdf
 orcid: https://orcid.org/0009-0002-9056-0986
 github: https://github.com/Mattia-Maiorano
 scholar:
